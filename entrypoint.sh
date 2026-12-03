@@ -7,7 +7,15 @@ printf "\n📦 Creating %s archive...\n" "$INPUT_TYPE"
 
 if [ -n "$INPUT_COMMAND" ]
 then
-  bash -c "$INPUT_COMMAND"
+  # SECURITY: 'command' is executed as shell code by design. Never build it
+  # from untrusted data (PR titles, branch names, issue bodies, etc.).
+  # Run it from a file in the current shell (keeps errexit/nounset and any
+  # 'cd' or exported variables, as upstream's eval did) without eval.
+  COMMAND_FILE="$(mktemp "${RUNNER_TEMP:-/tmp}/zip-release-command.XXXXXX")"
+  printf '%s\n' "$INPUT_COMMAND" > "$COMMAND_FILE"
+  # shellcheck disable=SC1090
+  . "$COMMAND_FILE"
+  rm -f "$COMMAND_FILE"
 fi
 
 if [ "$INPUT_DIRECTORY" != "." ] 

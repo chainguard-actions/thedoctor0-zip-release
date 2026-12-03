@@ -1,11 +1,11 @@
 {
-  "owner": "thedoctor0",
+  "owner": "TheDoctor0",
   "repo": "zip-release",
   "version": "0.7.5",
   "commit_sha": "7fddfdd07cadb5b8c6c0dbcdcec17f8cd7784b80",
-  "url": "https://github.com/thedoctor0/zip-release",
-  "policy_sha": "ff50f15e4b79bfbf764dafdfd2579175a6ea9771",
+  "url": "https://github.com/TheDoctor0/zip-release",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
-  "test_agent_version": "1",
-  "harden_agent_version": "1"
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }
