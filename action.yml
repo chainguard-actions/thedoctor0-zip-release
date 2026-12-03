@@ -34,7 +34,7 @@ inputs:
     default: 'zip'
     required: false
   command:
-    description: 'An extra command that will run before zipping'
+    description: 'An extra command that will run before zipping. WARNING: this value is executed as shell code; never pass untrusted input (e.g. PR titles, branch names) into it.'
     default: ''
     required: false
 runs:
@@ -67,4 +67,4 @@ runs:
         INPUT_CUSTOM: ${{ inputs.custom }}
         INPUT_TYPE: ${{ inputs.type }}
         INPUT_COMMAND: ${{ inputs.command }}
-      run: $GITHUB_ACTION_PATH/entrypoint.sh
+      run: '"$GITHUB_ACTION_PATH/entrypoint.sh"'
