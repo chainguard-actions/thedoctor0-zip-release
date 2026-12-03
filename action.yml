@@ -62,4 +62,5 @@ runs:
         INPUT_RECURSIVE_EXCLUSIONS: ${{ inputs.recursive_exclusions }}
         INPUT_CUSTOM: ${{ inputs.custom }}
         INPUT_TYPE: ${{ inputs.type }}
-      run: $GITHUB_ACTION_PATH/entrypoint.sh
+      run: bash "$GITHUB_ACTION_PATH/entrypoint.sh"
+
